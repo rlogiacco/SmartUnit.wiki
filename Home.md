@@ -1,6 +1,9 @@
 SmartUnit is intended to be a place where unit test utility and helper classes can be collected to be shared.
 
-The first and only utility now in the repository is the BeanPropertiesTester class which is capable to test all your bean setters and getters in one shot:
+There are two helper classes now in the repository: BeanPropertiesTester and ExceptionTester.
+
+## Testing POJO properties
+The BeanPropertiesTester class is capable to test all your bean setters and getters in one shot:
 
 ```java
 	@Test
@@ -8,6 +11,18 @@ The first and only utility now in the repository is the BeanPropertiesTester cla
 		BeanPropertiesTester tester = new BeanPropertiesTester();
 		tester.setNameExclusions("do","not","consider","these","names");
 		tester.setTypeExclusions(SomeType.class, SomeOtherType.class);
-		tester.testAllProperties(Simple.class);
+		tester.testAllProperties(AnyBeanClass.class);
+	}
+```
+
+## Testing Exception classes
+The ExceptionTester class is capable to test all your exception constructors in one shot:
+
+```java
+	@Test
+	public void testConstructor() throws Exception {
+		ExceptionTester tester = new ExceptionTester();
+		tester.addMapping(SingletonType.class, SingletonType.getInstance());
+		tester.testAllConstructors(SomeException.class);
 	}
 ```
