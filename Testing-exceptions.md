@@ -10,11 +10,12 @@ To test all constructors in a exception of type `SomeException` in one shot:
 
 ```java
 	@Test
-	public void testConstructor() throws Exception {
+	public void test() throws Exception {
 		ExceptionTester tester = new ExceptionTester();
 		tester.testAllConstructors(SomeException.class);
 	}
 ```
+
 ### Under the hood
 To achieve this goal Java introspection and reflection APIs are used to scan exception and test values are used to test your non empty constructors. The following list represents data types the `ExceptionTester` is capable to test without any specific configuration:
 
@@ -32,4 +33,15 @@ If your exception provides constructor(s) using parameters of other types than t
 	ExceptionTester tester = new ExceptionTester();
 	tester.addMapping(SingletonType.class, SingletonType.getInstance());
 	tester.testAllConstructors(SomeException.class);
+```
+
+In case some constructors can't be tested, may be because you are providing a parameter which is not stored as instance variable, you can set the `ExceptionTester` to be **lenient**:
+
+
+```java
+	@Test
+	public void test() throws Exception {
+		ExceptionTester tester = new ExceptionTester();
+		tester.testAllConstructors(SomeException.class, true);
+	}
 ```
