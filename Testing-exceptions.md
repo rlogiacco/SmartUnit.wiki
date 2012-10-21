@@ -1,5 +1,10 @@
 The `ExceptionTester` class is capable to test all your exception constructors.
 
+##Rationale
+Exception classes are usually left untested because most of the times you only create them to capture specific exception types. In those cases you only create the class and the few overloaded constructors necessary to pass the parameters to the superclass.
+
+The idea here is that you should still cover those classes with unit tests ensuring those constructors work as expected: create a new instance of your exception.
+
 ## Basic usage
 To test all constructors in a exception of type `SomeException` in one shot:
 
