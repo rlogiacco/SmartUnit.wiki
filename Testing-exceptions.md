@@ -1,0 +1,30 @@
+The `ExceptionTester` class is capable to test all your exception constructors.
+
+## Basic usage
+To test all constructors in a exception of type `SomeException` in one shot:
+
+```java
+	@Test
+	public void testConstructor() throws Exception {
+		ExceptionTester tester = new ExceptionTester();
+		tester.testAllConstructors(SomeException.class);
+	}
+```
+### Under the hood
+To achieve this goal Java introspection and reflection APIs are used to scan exception and test values are used to test your non empty constructors. The following list represents data types the `ExceptionTester` is capable to test without any specific configuration:
+
+* all primitive types (`byte`, `short`, `long`, etc) and all they wrapper classes (`Boolean`, `Integer`, etc)
+* all collections API types (`Collection`, `Map`, `List`, `Set`, `SortedSet`, `SortedMap`, etc)
+* date and time types (`java.sql.Date`, `java.sql.Time`, `java.sql.Timestamp`)
+* Java locales (`java.util.Locale`)
+* threading types (`java.lang.Thread` and `java.lang.Runable`)
+* **any custom type providing a no argument public constructor**
+
+## Advanced usage
+If your exception provides constructor(s) using parameters of other types than the supported ones you should provide test values for those specific types.
+
+```java
+	ExceptionTester tester = new ExceptionTester();
+	tester.addMapping(SingletonType.class, SingletonType.getInstance());
+	tester.testAllConstructors(SomeException.class);
+```
