@@ -16,3 +16,5 @@ SmartUnit artifacts, including sources and javadocs, are available on the centra
   <scope>test</scope>
 </dependency>
 ```
+
+To use any of the classes in the `org.agileware.test.web` package you need to add Selenium dependency to your POM by yourself: that dependency is optional for SmartUnit.
