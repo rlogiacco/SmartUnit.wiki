@@ -1,4 +1,4 @@
-The `ExceptionTester` class is capable to test all your exception constructors.
+The `ConstructorsTester` class is capable to test all your exception constructors.
 
 ##Rationale
 Exception classes are usually left untested because most of the times you only create them to capture specific exception types. In those cases you only create the class and the few overloaded constructors necessary to pass the parameters to the superclass.
