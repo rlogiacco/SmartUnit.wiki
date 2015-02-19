@@ -1,4 +1,4 @@
-The `PropertiesTester` provides an easy way to unit test Java accessor methods (you know, those methods that are named after your instance variables and use a `get`, `set` or `is` prefix).
+The `PropertiesTester` provides an easy way to unit test Java accessor methods (you know, those methods that are named after your instance variables and use a `get`, `set` or `is` prefix). Starting from version 0.9.0, it provides a fluent programming interface as well.
 
 ## Rationale
 There are a few lines of thinking regarding POJO accessor methods testing:
