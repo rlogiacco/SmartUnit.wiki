@@ -11,11 +11,8 @@ To test all constructors in a exception of type `SomeException` in one shot:
 ```java
 	@Test
 	public void test() throws Exception {
-		// Pre 0.9.0
 		ConstructorsTester tester = new ConstructorsTester();
 		tester.testAll(SomeException.class);
-		// Since 0.9.0
-		new ConstructorsTester().testAll(SomeException.class);
 	}
 ```
 
@@ -38,7 +35,8 @@ If your exception provides constructor(s) using parameters of other types than t
 	tester.addMapping(SingletonType.class, SingletonType.getInstance());
 	tester.testAll(SomeException.class);
 	// Since 0.9.0
-	new ConstructorsTester().addMapping(SingletonType.class, SingletonType.getInstance()).testAll(SomeException.class);
+	new ConstructorsTester().addMapping(SingletonType.class, SingletonType.getInstance())
+		.testAll(SomeException.class);
 ```
 
 In case some constructors can't be tested, may be because you are providing a parameter which is not stored as instance variable, you can set the `ExceptionTester` to be **lenient**:
@@ -47,10 +45,7 @@ In case some constructors can't be tested, may be because you are providing a pa
 ```java
 	@Test
 	public void test() throws Exception {
-		// Pre 0.9.0
 		ConstructorsTester tester = new ConstructorsTester();
 		tester.testAll(SomeException.class, true);
-		// Since 0.9.0
-		new ConstructorsTester().testAll(SomeException.class, true);
 	}
 ```
