@@ -12,7 +12,7 @@ SmartUnit artifacts, including sources and javadocs, are available on the centra
 <dependency>
   <groupId>org.agileware</groupId>
   <artifactId>smartunit</artifactId>
-  <version>0.9.0</version>
+  <version>0.10.2</version>
   <scope>test</scope>
 </dependency>
 ```
