@@ -28,11 +28,11 @@ If you wonder how much time you can shelve from your tests, here are our results
 
 So, to summarize:
 
-| Browser | Variation % |
-|---------|------------:|
-| Firefox |        +20% |
-| Chrome  |        +24% |
-| IE      |        +55% |
-| HtmlUnit|         -7% |
+| Browser | Version      |Variation % |
+|---------|:------------:|-----------:|
+| Firefox | 40.0.3       |       +20% |
+| Chrome  | 45.0.2454    |       +24% |
+| IE      | 11           |       +55% |
+| HtmlUnit| 2.17         |        -7% |
 
 The above is the outcome of a very simple simulation of 5 tests opening 3 pages, but the results get even better with increasing number of tests: what are you waiting for?
