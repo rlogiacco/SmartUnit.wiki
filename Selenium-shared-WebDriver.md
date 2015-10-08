@@ -21,7 +21,16 @@ Using the standard Selenium `WebDriver` implementations you would see two browse
 
 If you wonder how much time you can shelve from your tests, here are our results measured running the test classes  `org.agileware.test.web.Compare*PerformanceIT.java`:
 
-* Firefox runs in `72,501s`, sharing the it runs in `56,290s`, a little more than `20%` execution time improvement
-* Chrome, the fastest one to start, was taking `65,531s` to run the tests, but went down to `45,535s` with a gain above `30%` when the web driver sharing was introduced
+* Firefox runs in `50,409s`, sharing the it runs in `39,854s`, a little more than `20%` execution time improvement
+* Chrome, the fastest one to start, was taking `44,386s` to run the tests, but went down to `33,687s` with a gain above `24%` when the web driver sharing was introduced
 * InternetExplorer, which is quite fast to start compared to other browsers, was taking a surprising `123,558s`, but went down to `55,598s` with an impressive net gain of `55%`
-* HtmlUnit on the other hand reported a speed **loss** of `77%`, due to the additional synchronization required for the shared instance
+* HtmlUnit on the other hand reported a little speed **loss** of around `7%`, due to the additional synchronization required for the shared instance
+
+So, to summarize:
+
+| Browser | Variation % |
+|---------|------------:|
+| Firefox |        +20% |
+| Chrome  |        +24% |
+| IE      |        +55% |
+| HtmlUnit|         -7% |
