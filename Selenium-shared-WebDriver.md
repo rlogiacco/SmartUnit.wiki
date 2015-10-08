@@ -24,7 +24,7 @@ If you wonder how much time you can shelve from your tests, here are our results
 * **Firefox** runs in `50,409s`, sharing the driver instance it runs in `39,854s`, a little more than `20%` execution time improvement
 * **Chrome**, the fastest one to start, was taking `44,386s` to run the tests, but went down to `33,687s` when the web driver sharing was introduced with a gain above `24%` 
 * **InternetExplorer**, which is quite fast to start compared to other browsers, was taking a surprising `123,558s`, but went down to `55,598s` with an impressive net gain of `55%`
-* **HtmlUnit **on the other hand reported a little speed **loss** of around `7%`, due to the additional synchronization required for the shared instance
+* **HtmlUnit** on the other hand reported a little speed **loss** of around `7%`, due to the additional synchronization required for the shared instance
 
 So, to summarize:
 
