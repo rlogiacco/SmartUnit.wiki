@@ -5,19 +5,27 @@ Sometimes, mainly for performance reasons, you want to avoid starting a new brow
 	
 	@Test
 	public void testGoogle() throws Exception {
-		browser = SharedWebDriver.open();
+		// The `open` method name has been deprecated in favor of the more correct `init`
+		browser = SharedWebDriver.init();
 		browser.get("http://www.google.com");
 		assertEquals("http://www.google.com", browser.getCurrentUrl());
 	}
 
 	@Test
 	public void testGithub() throws Exception {
-		browser = SharedWebDriver.open();
+		// The `open` method name has been deprecated in favor of the more correct `init`
+		browser = SharedWebDriver.init();
 		browser.get("http://www.github.com");
 		assertEquals("http://www.github.com", browser.getCurrentUrl());
 	}
 ```
+
 Using the standard Selenium `WebDriver` implementations you would see two browser windows getting opened, one per each test method, but the `SharedWebDriver` class realizes a singleton wrapper around your WebDriver of choice, reusing the same browser window over and over.
+
+Obviously you will have to configure the `SharedWebDriver` before using it, and you have a few options on how to do so:
+* via a `java.lang.System` property named `selenium.driver` which you can set to the FQN of the delegate implementation class to use (eq `org.openqa.selenium.chrome.ChromeDriver`)
+* via a parameter of type `java.lang.Class`
+* via a parameter of type `java.lang.String` which value is, once again, the FQN of the delegate class
 
 If you wonder how much time you can shelve from your tests, here are our results measured running the test classes  `org.agileware.test.web.Compare*PerformanceIT.java`:
 
